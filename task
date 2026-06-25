@@ -1,0 +1,576 @@
+#  1. Write a program that prompts the user to input a series of numbers until they
+#  input a duplicate number. Use a while loop to check for duplicates.
+
+numbers = []
+
+while True:
+    num = int(input("Enter a number: "))
+
+    if num in numbers:
+        print("Duplicate number found!")
+        break
+
+    numbers.append(num)
+
+
+#  2. Write a program that prompts the user to enter a positive integer. It then
+#  calculates and prints the factorial of that number using a while loop.
+
+n = int(input("Enter a positive integer: "))
+
+factor = 1
+i = 1
+
+while i <= n:
+    factor *= i
+    i += 1
+
+print(f"Factorial = {factor}")
+
+
+#  3. Write a program that accepts a number from the user and calculates the sum of
+#  all numbers from 1 up to that number.
+
+n = int(input("Enter a number: "))
+
+total = 0
+i = 1
+
+while i <= n:
+    total += i
+    i += 1
+
+print(f"Sum = {total}")
+
+
+#  4. Given a list of numbers, use a loop to count how many times a specific number for
+#  example 10 appears.
+
+numbers = [10, 5, 10, 8, 10, 2]
+
+count = 0
+i = 0
+
+while i < len(numbers):
+    if numbers[i] == 10:
+        count += 1
+    i += 1
+
+print(count)
+
+
+#  5. Write a program that counts the total number of vowels and consonants in a given
+#  sentence, ignoring spaces and special characters.
+
+sentence = input("Enter a sentence: ")
+
+vowels = 0
+consonants = 0
+i = 0
+
+while i < len(sentence):
+    ch = sentence[i].lower()
+
+    if ch.isalpha():
+        if ch in "aeiou":
+            vowels += 1
+        else:
+            consonants += 1
+
+    i += 1
+
+print(f"Vowels = {vowels}")
+print(f"Consonants = {consonants}")
+
+
+#  6. Write a program to count the total number of digits in a given integer.
+
+n = abs(int(input("Enter an integer: ")))
+
+if n == 0:
+    count = 1
+
+else:
+    count = 0
+
+    while n > 0:
+        count += 1
+        n //= 10
+
+print(count)
+
+
+#  7. Generate a sequence until it reaches 1. If you start with any positive integer n, and
+#  if n is even, divide it by 2; if n is odd, multiply it by 3 and add 1. Repeat the process.
+#  The sequence will always eventually reach 1. Write a program to print this
+#  sequence for a given number.
+
+n = 6
+
+while n != 1:
+    print(n, end=" ")
+
+    if n % 2 == 0:
+        n = n // 2
+    else:
+        n = 3 * n + 1
+
+print(1)
+
+
+#  8. Print alphabet Series from A–Z
+
+i = 65
+
+while i <= 90:
+    print(chr(i), end=" ")
+    i += 1
+
+
+#  9. Write a program that prompts the user for a starting integer and an ending integer.
+#  Use a while loop to print all numbers between them, inclusive.
+
+start = int(input("Start: "))
+end = int(input("End: "))
+
+while start <= end:
+    print(start)
+    start += 1
+
+
+#  10. Write a program that prints all odd numbers between 1 and 50 in descending
+#  order from 49 down to 1 using a while loop.
+
+n = 49
+
+while n >= 1:
+    print(n)
+    n -= 2
+
+
+#  11. Write a program that prints all multiples of 7 between 1 and 100.
+
+n = 7
+
+while n <= 100:
+    print(n)
+    n += 7
+
+
+#  12. Write a program that continuously prompts the user to input numbers. The loop
+#  should terminate immediately when the user enters 0. Afterward, print the total
+#  sum of all numbers entered excluding the 0.
+
+total = 0
+
+while True:
+    num = int(input("Enter a number: "))
+
+    if num == 0:
+        break
+
+    total += num
+
+print(f"Total = {total}")
+
+
+#  13. Write a program that asks a user to enter their age. If the input is less than 0 or
+#  greater than 120, print invalid age and prompt them again. The loop should
+#  repeat until a valid age is provided.
+
+while True:
+    age = int(input("Enter age: "))
+
+    if 0 <= age <= 120:
+        print("Valid age")
+        break
+    else:
+        print("Invalid age")
+
+
+#  14. Write a program that allows a teacher to input student scores one by one. The loop
+#  ends when the teacher types -1. The program should then calculate and display
+#  the average score.
+
+total = 0
+count = 0
+
+while True:
+    score = float(input("Enter score (-1 to stop): "))
+
+    if score == -1:
+        break
+
+    total += score
+    count += 1
+
+if count > 0:
+    print(f"Average = {total / count}")
+else:
+    print("No scores entered")
+
+
+#  15. Write a program that simulates a login screen. Give the user a maximum of 3
+#  attempts to type the correct password for example secret123. If they fail 3 times,
+#  print access denied, if they succeed early, print access granted and exit the loop.
+
+password = "secret123"
+attempts = 0
+
+while attempts < 3:
+    user_pass = input("Enter password: ")
+
+    if user_pass == password:
+        print("Access Granted")
+        break
+
+    attempts += 1
+
+else:
+    print("Access Denied")
+
+
+#  16. Write a program that takes an integer input and constructs a new integer that is
+#  the exact reverse of the input for example input is 582 outputs the actual integer
+#  285.
+
+n = int(input("Enter a number: "))
+
+reverse = 0
+
+while n > 0:
+    digit = n % 10
+    reverse = reverse * 10 + digit
+    n //= 10
+
+print(reverse)
+
+
+#  17. Write a program that uses a while loop to print the first n terms of the Fibonacci
+#  sequence 0, 1, 1, 2, 3, 5, 8 where n is provided by the user.
+
+n = int(input("How many terms? "))
+
+a = 0
+b = 1
+count = 0
+
+while count < n:
+    print(a, end=" ")
+    c = a + b
+    a = b
+    b = c
+    count += 1
+
+
+#  18. Write a program that loops through a string using a while loop and prints a new
+#  version of the string with all the vowels removed.
+
+text = input("Enter a string: ")
+
+result = ""
+i = 0
+
+while i < len(text):
+    if text[i].lower() not in "aeiou":
+        result += text[i]
+
+    i += 1
+
+print(result)
+
+
+#  19. Write a program that scans a string using a while loop index to count how many
+#  times the specific two-character substring hi appears.
+
+text = input("Enter a string: ")
+
+count = 0
+i = 0
+
+while i < len(text) - 1:
+    if text[i:i+2] == "hi":
+        count += 1
+
+    i += 1
+
+print(f"Count = {count}")
+
+
+#  20. Write a program to find and print all numbers in the list that are multiples of 5.
+
+numbers = [12, 25, 7, 30, 18, 40, 55, 9]
+
+i = 0
+
+while i < len(numbers):
+    if numbers[i] % 5 == 0:
+        print(numbers[i])
+
+    i += 1
+
+
+#  21. Write a program that processes a string character by character using a while loop,
+#  converting all lowercase letters to uppercase and vice versa.
+
+text = input("Enter a string: ")
+
+result = ""
+i = 0
+
+while i < len(text):
+    ch = text[i]
+
+    if ch.islower():
+        result += ch.upper()
+    elif ch.isupper():
+        result += ch.lower()
+    else:
+        result += ch
+
+    i += 1
+
+print(result)
+
+
+#  29. Write a Python function that accepts a string and counts the number of upper and
+#  lower case letters.
+
+def count_case(text):
+    upper = 0
+    lower = 0
+
+    i = 0
+
+    while i < len(text):
+        if text[i].isupper():
+            upper += 1
+        elif text[i].islower():
+            lower += 1
+
+        i += 1
+
+    print(f"No. of upper case characters : {upper}")
+    print(f"No. of lower case characters : {lower}")
+
+count_case("The quick Brow Fox")
+
+
+#  30. Write a program that displays the following menu repeatedly until the user
+#  chooses to exit: 1. Add two numbers 2. Subtract two numbers 3. Multiply two numbers 4. Exit
+
+while True:
+    print("\n1. Add")
+    print("2. Subtract")
+    print("3. Multiply")
+    print("4. Exit")
+
+    choice = int(input("Enter choice: "))
+
+    if choice == 4:
+        break
+
+    a = int(input("Enter first number: "))
+    b = int(input("Enter second number: "))
+
+    if choice == 1:
+        print(f"Result = {a + b}")
+    elif choice == 2:
+        print(f"Result = {a - b}")
+    elif choice == 3:
+        print(f"Result = {a * b}")
+    else:
+        print("Invalid Choice")
+
+
+#  31. Write a program that repeatedly asks the user to enter numbers until they enter 0.
+#  Count how many positive and negative numbers were entered exclude 0.
+
+positive = 0
+negative = 0
+
+while True:
+    num = int(input("Enter a number (0 to stop): "))
+
+    if num == 0:
+        break
+
+    if num > 0:
+        positive += 1
+    else:
+        negative += 1
+
+print(f"Positive numbers: {positive}")
+print(f"Negative numbers: {negative}")
+
+
+#  32. Write a program that takes two numbers start and end and prints all prime
+#  numbers between them using while loops.
+
+start = int(input("Enter start: "))
+end = int(input("Enter end: "))
+
+while start <= end:
+    if start > 1:
+        i = 2
+        prime = True
+
+        while i * i <= start:
+            if start % i == 0:
+                prime = False
+                break
+            i += 1
+
+        if prime:
+            print(start)
+
+    start += 1
+
+
+#  33. Write a program to find the numbers which are below 20 in the list.
+
+numbers = [12, 40, 21, 31, 10, 7, 5]
+
+i = 0
+
+while i < len(numbers):
+    if numbers[i] < 20:
+        print(numbers[i])
+
+    i += 1
+
+
+#  34. Write a program to replace all numbers greater than 50 with 0 in the list and print
+#  the updated list.
+
+numbers = [45, 60, 12, 75, 30, 55, 8, 90]
+
+i = 0
+
+while i < len(numbers):
+    if numbers[i] > 50:
+        numbers[i] = 0
+
+    i += 1
+
+print(numbers)
+
+
+#  35. Write a program to count how many numbers are divisible by both 3 and 5 in the list.
+
+numbers = [15, 25, 30, 45, 60, 12, 90, 7]
+
+count = 0
+i = 0
+
+while i < len(numbers):
+    if numbers[i] % 15 == 0:
+        count += 1
+
+    i += 1
+
+print(count)
+
+
+#  36. Write a program to check whether the list is in ascending order or not using a
+#  while loop. Print sorted or not sorted.
+
+numbers = [10, 15, 25, 30, 45]
+
+i = 0
+sorted_list = True
+
+while i < len(numbers) - 1:
+    if numbers[i] > numbers[i + 1]:
+        sorted_list = False
+        break
+
+    i += 1
+
+if sorted_list:
+    print("Sorted")
+else:
+    print("Not Sorted")
+
+
+#  37. Print alphabet series a to z.
+
+i = 97
+
+while i <= 122:
+    print(chr(i), end=" ")
+    i += 1
+
+
+#  38. Write a program that iterates through the list of chapter page counts [45, 30, 50, 40]
+#  and starting the count at 1 to print a message for each chapter in the format: Chapter [Number] has [Pages] pages
+
+pages = [45, 30, 50, 40]
+
+i = 0
+
+while i < len(pages):
+    print(f"Chapter {i + 1} has {pages[i]} pages")
+    i += 1
+
+
+#  39. You have two lists of numbers, and you need to find out which numbers appear
+#  in both lists.
+
+list1 = [1, 2, 3, 4, 5]
+list2 = [3, 4, 5, 6, 7]
+
+i = 0
+
+while i < len(list1):
+    if list1[i] in list2:
+        print(list1[i])
+
+    i += 1
+
+
+#  40. Print multiplication table of 2,4,6,7,8
+
+tables = [2, 4, 6, 7, 8]
+
+i = 0
+
+while i < len(tables):
+    n = 1
+
+    print(f"\nTable of {tables[i]}")
+
+    while n <= 10:
+        print(f"{tables[i]} x {n} = {tables[i] * n}")
+        n += 1
+
+    i += 1
+
+
+#  41. Write a program to check whether the list contains any duplicate numbers or not
+#  using a while loop. If the list has any duplicate, print has Duplicates, otherwise
+#  print no duplicates.
+
+numbers = [10, 20, 30, 20, 40]
+
+i = 0
+duplicate = False
+
+while i < len(numbers):
+    j = i + 1
+
+    while j < len(numbers):
+        if numbers[i] == numbers[j]:
+            duplicate = True
+            break
+        j += 1
+
+    if duplicate:
+        break
+
+    i += 1
+
+if duplicate:
+    print("Has Duplicates")
+else:
+    print("No Duplicates")
